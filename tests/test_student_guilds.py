@@ -72,6 +72,26 @@ class TestGuilds(GuildsTestCase):
         titles = re.findall(r'class="group-title">([^<]+)<', self.client.get("/studenten").get_data(as_text=True))
         self.assertNotIn("Nog in te delen", titles)
 
+    def test_overview_shows_guild_column_only_when_filled(self):  # spec 001, F24
+        header = 'data-sort="profile"'
+        html = self.client.get("/?groep=squad").get_data(as_text=True)
+        self.assertNotIn(header, html)
+        self.assertNotIn('class="col-profile"', html)
+        self.assertIn('<th colspan="12"', html)          # student, 10 skills, hide
+        self.save([str(self.fe)], [""])
+        html = self.client.get("/?groep=squad").get_data(as_text=True)
+        self.assertIn(header, html)
+        self.assertIn('class="col-profile"', html)
+        self.assertIn('<th colspan="13"', html)
+        # Filtered out of the table, the student still counts.
+        with self.db() as conn:
+            conn.execute("INSERT INTO students (name, semester) VALUES ('Noor Vos', 5)")
+        html = self.client.get("/?semester=5").get_data(as_text=True)
+        self.assertNotIn("Eva Kok", html)
+        self.assertIn(header, html)
+        self.client.post(f"/gildes/{self.fe}/verwijderen")
+        self.assertNotIn(header, self.client.get("/").get_data(as_text=True))
+
     def test_my_guild_students_and_filter(self):  # F5, F6
         self.save([str(self.fe), str(self.ux)], ["", str(self.bas)])
         db.set_setting(str(self.db_path), "portflow_user_name", "Bas Gilde")

@@ -156,6 +156,7 @@ De semesters van de opleiding, met de eisen uit het toetsprogramma als vrije tek
 
 De kolommen van het studentenoverzicht:
 
+- De kolom **Gilde** staat er alleen als minstens één student een gilde heeft; de gebruiker kiest dit niet zelf ([spec 001](../features/001-studentenoverzicht/spec.md), F24).
 - De **tien vaardigheden** (OC … RE) staan altijd vast, in de vaste volgorde. Ze zijn niet te bewerken of te verwijderen. Hun beschrijving is letterlijk de LEF-tekst ([vaardigheden-niveaus-LEF.md](vaardigheden-niveaus-LEF.md)). De waarde komt uit de evaluaties in Portflow.
 - **Eigen kolommen** kan de gebruiker toevoegen, bewerken, verplaatsen en verwijderen (pagina Kolommen, [spec 024](../features/024-keuzelijsten/spec.md)). Velden: code, naam, beschrijving, type (**percentage**, **vrije tekst** of **keuzelijst**). Het type ligt vast zodra de kolom bestaat. De gebruiker vult de waarde per student in de tabel in; bij een keuzelijst is dat één keuze uit de eigen lijst van de kolom.
 

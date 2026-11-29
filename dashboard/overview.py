@@ -123,6 +123,11 @@ def filled_extra_columns(conn: sqlite3.Connection) -> set[str]:
     return filled
 
 
+def show_guild_column(conn: sqlite3.Connection) -> bool:
+    """Spec 001, F24: the column Gilde follows the data; there is no choice in the column menu."""
+    return conn.execute("SELECT 1 FROM student_guilds LIMIT 1").fetchone() is not None
+
+
 def visible_columns(conn: sqlite3.Connection) -> list[str]:
     """F3 and spec 019, F9: the user's own choice per column; otherwise the default, where an
     extra column that is empty for every student is not shown. Custom columns show by default."""

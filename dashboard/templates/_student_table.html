@@ -62,7 +62,7 @@
     <thead>
       <tr>
         <th scope="col" class="col-student" data-sort="name" aria-sort="ascending"><button type="button">Student</button></th>
-        <th scope="col" data-sort="profile"><button type="button">Gilde</button></th>
+        {% if t.show_guild %}<th scope="col" data-sort="profile"><button type="button">Gilde</button></th>{% endif %}
         {% for code in skills %}
         <th scope="col" class="col-skill cat-{{ skill_category[code] }}" data-sort="{{ code }}" title="{{ skill_names[code] }}"><button type="button">{{ code }}</button></th>
         {% endfor %}
@@ -79,7 +79,7 @@
     <tbody class="table-group">
       {% if group.title %}
       <tr class="group-header">
-        <th colspan="{{ 12 + t.custom_columns|length + t.extra_columns|length + (1 if t.can_hide else 0) }}" scope="rowgroup">
+        <th colspan="{{ 11 + (1 if t.show_guild else 0) + t.custom_columns|length + t.extra_columns|length + (1 if t.can_hide else 0) }}" scope="rowgroup">
           <span class="group-stripe" style="background: {{ group.colour }}"></span>
           <span class="group-title">{{ group.title }}</span>
           {% if group.full_name %}<span class="muted">{{ group.full_name }}</span>{% endif %}
@@ -109,7 +109,7 @@
             </span>
           </span>
         </th>
-        <td class="col-profile">{% if row.guild_codes %}<span title="{{ row.guild_names }}">{{ row.guild_codes }}</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+        {% if t.show_guild %}<td class="col-profile">{% if row.guild_codes %}<span title="{{ row.guild_names }}">{{ row.guild_codes }}</span>{% else %}<span class="muted">–</span>{% endif %}</td>{% endif %}
         {% for code in skills %}
         {{ level_cell(code, p.cells[code], row.id) }}
         {% endfor %}

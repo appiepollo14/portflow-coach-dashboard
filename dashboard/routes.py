@@ -176,6 +176,7 @@ def _table_context() -> dict:
             "column_choices": {c["id"]: choices.column_items(conn, c["id"]) for c in custom if c["type"] == "choice"},
             "all_custom_columns": custom,
             "visible": visible,
+            "show_guild": overview_data.show_guild_column(conn),   # spec 001, F24
             "colours_off": overview_data.colours_off(conn),
             "list_columns": overview_data.list_columns(conn),
             "list_hidden": overview_data.list_hidden(conn),
